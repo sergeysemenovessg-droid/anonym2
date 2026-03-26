@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  anonym2:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - anonym2_data:/app/anonym2/data
+    environment:
+      - ANONYM2_HOST=0.0.0.0
+      - ANONYM2_PORT=8000
+      - ANONYM2_OPEN_BROWSER=false
+      - ANONYM2_CORS_ORIGINS=*
+      # Set these in .env or here:
+      # - ANONYM2_ENCRYPTION_KEY=your-key-here
+    restart: unless-stopped
+
+volumes:
+  anonym2_data:

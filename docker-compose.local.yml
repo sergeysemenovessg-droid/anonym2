@@ -1,0 +1,16 @@
+version: "3.8"
+
+# Lightweight local mode — single container, no external deps
+services:
+  anonym2:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/anonym2/data
+    environment:
+      - ANONYM2_HOST=0.0.0.0
+      - ANONYM2_PORT=8000
+      - ANONYM2_OPEN_BROWSER=false
+      - ANONYM2_CORS_ORIGINS=*
+    restart: unless-stopped

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anonym2"
+version = "2.0.0"
+description = "PII Anonymization & Deanonymization for Text and Documents"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "natasha>=1.6",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "cryptography>=44",
+    "python-multipart>=0.0.18",
+    "python-docx>=1.1",
+    "PyMuPDF>=1.25",
+    "openpyxl>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+anonym2 = "anonym2.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["anonym2*"]
+
+[tool.setuptools.package-data]
+anonym2 = ["static/**/*"]
